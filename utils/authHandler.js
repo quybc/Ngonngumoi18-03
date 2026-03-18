@@ -32,9 +32,11 @@ module.exports = {
             req.user = user;
             next()
         } catch (error) {
+            console.error("Lỗi xác thực JWT: ", error.message);
             res.status(404).send({
-                message: "ban chua dang nhap"
-            })
+                message: "ban chua dang nhap",
+                error: error.message
+            });
         }
     }
 }
